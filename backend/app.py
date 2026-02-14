@@ -4,11 +4,15 @@ import firebase_admin
 from firebase_admin import credentials, firestore
 from datetime import datetime
 import os
+import json
 # ------------------ FLASK ------------------
 app = Flask(__name__, static_folder="../frontend", static_url_path="")
 CORS(app)
 # ------------------ FIREBASE ------------------
-cred = credentials.Certificate("serviceAccountKey.json")
+#cred = credentials.Certificate("serviceAccountKey.json")
+firebase_key = json.loads(os.environ.get("FIREBASE_KEY"))
+cred = credentials.Certificate(firebase_key)
+
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 # ------------------ UTIL ------------------

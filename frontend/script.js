@@ -19,20 +19,12 @@ function getBuySuggestions() {
     alert("Please enter a valid amount");
     return;
   }
-  fetch("http://127.0.0.1:5000/buy-suggestions", {
+  fetch("/buy-suggestions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ amount })
   })
     .then(res => res.json())
-    /*.then(data => {
-      data.forEach(s => s.qty = Math.floor(amount / s.price));
-      data.sort((a, b) => b.qty - a.qty);
-      document.getElementById("top-picks").innerHTML =
-        data.slice(0, 2).map(stockCard).join("");
-      document.getElementById("suggestions").innerHTML =
-        data.slice(2).map(stockCard).join("");
-    });*/
     .then(data => {
     document.getElementById("topHeading").classList.remove("hidden");
     document.getElementById("otherHeading").classList.remove("hidden");
@@ -57,7 +49,7 @@ function stockCard(s) {
 }
 
 function buyStock(symbol, price) {
-  fetch("http://127.0.0.1:5000/buy-stock", {
+  fetch("/buy-stock", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -74,31 +66,8 @@ function buyStock(symbol, price) {
 // ---------------- SELL PAGE (FIXED) ----------------
 function loadSellSuggestions() {
   const user = localStorage.getItem("loggedInUser");
-  fetch(`http://127.0.0.1:5000/portfolio/${user}`)
+  fetch(`/portfolio/${user}`)
     .then(res => res.json())
-    /*.then(data => {
-      if (!data.stocks || data.stocks.length === 0) {
-        document.getElementById("top-picks").innerHTML =
-          "<p>No stocks to sell</p>";
-        document.getElementById("portfolio").innerHTML = "";
-        return;
-      }
-      Compute profit per stock
-      data.stocks.forEach(s => {
-        s.profit = s.current_value - s.invested;
-      });
-
-      Sort by profit DESC
-      const sorted = [...data.stocks].sort(
-        (a, b) => b.profit - a.profit
-      );
-
-      document.getElementById("top-picks").innerHTML =
-        sorted.slice(0, 2).map(sellCard).join("");
-
-      document.getElementById("portfolio").innerHTML =
-        sorted.slice(2).map(sellCard).join("");
-    });*/
     .then(data => {
       renderSellPage(data);
     });
@@ -132,7 +101,7 @@ function sellCard(s) {
 }
 
 function sellStock(symbol, quantity) {
-  fetch("http://127.0.0.1:5000/sell-stock", {
+  fetch("/sell-stock", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -151,7 +120,7 @@ function sellStock(symbol, quantity) {
 // ---------------- PORTFOLIO (READ ONLY) ----------------
 function loadPortfolioReadOnly() {
   const user = localStorage.getItem("loggedInUser");
-  fetch(`http://127.0.0.1:5000/portfolio/${user}`)
+  fetch(`/portfolio/${user}`)
     .then(res => res.json())
     .then(renderPortfolio);
 }
